@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lektion 009 – CSS-Positionierung & Komplexe Selektoren</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FESTER HEADER  (position: fixed Demo)
+    ═══════════════════════════════════════════════════════════════ -->
+    <header>
+        <h1>Lektion 009 Demo</h1>
+        <nav>
+            <ul>
+
+                <li><a href="#z-index">Z-Index</a></li>
+                <li><a href="#attribute-selectors">Attributselektoren</a></li>
+                <li><a href="#pseudo-classes">Pseudoklassen</a></li>
+                <li><a href="#combinators">Kombinatoren</a></li>
+                <li><a href="#chained">Verkettet</a></li>
+                <li><a href="index.html">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-wrapper">
+
+
+
+        <!-- ═══════════════════════════════════════════════════════════
+            Z-INDEX
+      ═══════════════════════════════════════════════════════════ -->
+        <section id="z-index">
+            <h2 id="z-heading">🥞 Z-Index</h2>
+            <p>Alle drei Kreise verwenden <code>position:absolute</code>. Ihre
+                <code>z-index</code>-Werte bestimmen die Stapelreihenfolge unabhängig von ihrer
+                HTML-Reihenfolge.
+            </p>
+
+            <div class="z-demo">
+                <!-- HTML-Reihenfolge: Rot → Blau → Grün, aber z-index macht Rot zur obersten Schicht -->
+                <div class="z-box z-red">z:3<br>Rot</div>
+                <div class="z-box z-blue">z:1<br>Blau</div>
+                <div class="z-box z-green">z:2<br>Grün</div>
+            </div>
+
+            <p><strong>Rot (z:3)</strong> liegt oben, <strong>Grün (z:2)</strong> liegt in der
+                Mitte, <strong>Blau (z:1)</strong> liegt unten – obwohl Blau als letztes im HTML
+                erscheint (normalerweise würde es gewinnen).
+            </p>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+            ATTRIBUTSELEKTOREN
+      ═══════════════════════════════════════════════════════════ -->
+        <section id="attribute-selectors">
+            <h2 id="attr-heading">🏷️ Attributselektoren</h2>
+
+            <h3>Link-Styling nach <code>href</code>-Wert</h3>
+            <p>Schau dir das CSS an, um zu sehen, wie jede Regel den Link anspricht.</p>
+            <ul class="attr-list">
+                <li><span class="label">a[href^="https://"]</span> – grüne gepunktete
+                    Unterstreichung<br>
+                    <a href="https://example.com">https://example.com</a>
+                </li>
+                <li><span class="label">a[href$=".pdf"]</span> – rot + PDF-Badge<br>
+                    <a href="/docs/guide.pdf">Leitfaden herunterladen</a>
+                </li>
+                <li><span class="label">a[href*="shop"]</span> – fettgedruckter goldener Text<br>
+                    <a href="https://shop.example.com/products">Unseren Shop besuchen</a>
+                </li>
+                <li>Einfacher Link (keine besondere Regel)<br>
+                    <a href="/about">Über uns</a>
+                </li>
+            </ul>
+
+            <h3>Eingabefelder nach <code>type</code> gestaltet</h3>
+            <p>
+                <code>input[type="text"]</code> → blauer Rahmen beim Fokus &nbsp;|&nbsp;
+                <code>input[type="email"]</code> → grüner Rahmen beim Fokus
+            </p>
+            <div class="input-demo">
+                <input type="text" placeholder="Texteingabe  (type=&quot;text&quot;)" />
+                <input type="email" placeholder="E-Mail-Eingabe (type=&quot;email&quot;)" />
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+           PSEUDOKLASSEN-SELEKTOREN
+      ═══════════════════════════════════════════════════════════ -->
+        <section id="pseudo-classes">
+            <h2 id="pseudo-heading">✨ Pseudoklassen-Selektoren</h2>
+
+            <!-- :hover / :active -->
+            <article>
+                <h3>:hover &amp; :active</h3>
+                <p>Fahre mit der Maus über den Button, um <code>:hover</code> zu sehen; klicke und
+                    halte, um <code>:active</code> zu sehen.
+                </p>
+                <button class="hover-btn" type="button">Maus drüber / Klick mich</button>
+            </article>
+
+            <!-- :focus -->
+            <article>
+                <h3>:focus</h3>
+                <p>Klicke in ein Eingabefeld oben (Abschnitt Attributselektoren) –
+                    <code>:focus</code> fügt einen farbigen Ring hinzu.
+                </p>
+            </article>
+
+            <!-- :nth-child Zebra -->
+            <article>
+                <h3>:nth-child(even) / :nth-child(odd) — Zebra-Tabelle</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Rolle</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alice</td>
+                            <td>Designer</td>
+                            <td>Aktiv</td>
+                        </tr>
+                        <tr>
+                            <td>Bob</td>
+                            <td>Entwickler</td>
+                            <td>Aktiv</td>
+                        </tr>
+                        <tr>
+                            <td>Carol</td>
+                            <td>Manager</td>
+                            <td>Im Urlaub</td>
+                        </tr>
+                        <tr>
+                            <td>Dave</td>
+                            <td>Tester</td>
+                            <td>Aktiv</td>
+                        </tr>
+                        <tr>
+                            <td>Eve</td>
+                            <td>DevOps</td>
+                            <td>Aktiv</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <!-- :first-child / :last-child -->
+            <article>
+                <h3>:first-child &amp; :last-child</h3>
+                <ul class="child-demo">
+                    <li>Erstes Element (gelb – :first-child)</li>
+                    <li>Zweites Element</li>
+                    <li>Drittes Element</li>
+                    <li>Letztes Element (rot – :last-child)</li>
+                </ul>
+            </article>
+
+            <!-- :first-of-type vs :first-child -->
+            <article>
+                <h3>:first-of-type vs :first-child</h3>
+                <p>Das erste Kind des Feldes unten ist ein <code>&lt;h4&gt;</code>, kein
+                    <code>&lt;p&gt;</code>. Daher würde <code>p:first-child</code> nichts auswählen,
+                    aber <code>p:first-of-type</code> wählt den ersten Absatz aus (grün
+                    hervorgehoben).
+                </p>
+                <div class="type-demo">
+                    <h4>Ich bin das erste Kind (ein h4, kein p)</h4>
+                    <p>Ich bin das erste &lt;p&gt; — ausgewählt durch <code>p:first-of-type</code> ✅
+                    </p>
+                    <p>Ich bin das zweite &lt;p&gt;.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+           5. KOMBINATOREN
+      ═══════════════════════════════════════════════════════════ -->
+        <section id="combinators">
+            <h2 id="comb-heading">🤝 Kombinierte Selektoren (Kombinatoren)</h2>
+
+            <article class="combinator-section">
+                <h3>Nachfahre, Kind, Benachbart &amp; Allgemeines Geschwister</h3>
+                <p>Mit der folgenden HTML-Struktur erzeugen die CSS-Regeln diese sichtbaren Effekte:
+                </p>
+                <ul>
+                    <li><code>.demo-main &gt; p</code> (Kindkombinator) → <strong>blauer linker
+                            Rahmen</strong> nur auf direkte Kind-Absätze</li>
+                    <li><code>h3 + p</code> (benachbartes Geschwister) → <strong>hellblauer
+                            Hintergrund</strong> auf dem Absatz direkt nach einer Überschrift</li>
+                    <li><code>h3 ~ p</code> (allgemeines Geschwister) → <strong>kursiv</strong> auf
+                        alle Absätze, die einem h3 folgen</li>
+                </ul>
+
+                <div class="demo-main">
+                    <h3>Einführung</h3>
+                    <p>Direktes Kind von .demo-main UND direkt nach h3 → blauer Rahmen + blauer
+                        Hintergrund + kursiv.</p>
+                    <div>
+                        <p>Innerhalb eines div — Nachfahre von .demo-main, aber <em>kein</em>
+                            direktes
+                            Kind und kein Geschwister von h3. Es gilt nur die Farbe von
+                            <code>.demo-main p</code>.
+                        </p>
+                    </div>
+                    <p>Direktes Kind von .demo-main UND allgemeines Geschwister von h3 → blauer
+                        Rahmen + kursiv.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════
+           6. VERKETTETE SELEKTOREN
+      ═══════════════════════════════════════════════════════════ -->
+        <section id="chained">
+            <h2 id="chain-heading">⛓️ Verkettete Selektoren</h2>
+
+            <!-- p.highlight -->
+            <article class="chained-demo">
+                <h3>p.highlight — muss sowohl ein &lt;p&gt; ALS AUCH die Klasse .highlight haben
+                </h3>
+                <p>Normaler Absatz — kein besonderer Stil.</p>
+                <p class="highlight">Hervorgehobener Absatz — entspricht <code>p.highlight</code> ✅
+                </p>
+                <div class="highlight">Dies ist ein &lt;div class="highlight"&gt; — entspricht NICHT
+                    <code>p.highlight</code>.
+                </div>
+            </article>
+
+            <!-- input[type="checkbox"]:checked -->
+            <article>
+                <h3>input[type="checkbox"]:checked + label</h3>
+                <p>Hake die Felder ab – der Beschriftungstext wird durch einen verketteten Selektor
+                    durchgestrichen.</p>
+                <div class="checkbox-demo">
+                    <div><input type="checkbox" id="task1" /><label for="task1">Lebensmittel
+                            kaufen</label></div>
+                    <div><input type="checkbox" id="task2" /><label for="task2">Lektionsnotizen
+                            schreiben</label></div>
+                    <div><input type="checkbox" id="task3" /><label for="task3">Demo-Seite
+                            erstellen</label></div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Lektion 009 – CSS-Positionierung &amp; Komplexe Selektoren | Demo-Seite</p>
+    </footer>
+
+</body>
+
+</html>

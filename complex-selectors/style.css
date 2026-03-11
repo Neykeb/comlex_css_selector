@@ -1,0 +1,379 @@
+/* ─── RESET & BASE ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #f4f4f4;
+}
+
+/* ─── FIXED HEADER (position: fixed demo) ────────────────────── */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0.75rem 2rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 1.1rem;
+}
+
+a {
+  text-decoration: none;
+  color: #a8d8ea;
+}
+ul {
+  list-style: none;
+  font-size: 1rem;
+  display: flex;
+  gap: 2rem;
+}
+
+/* attribute selector: external links get a small arrow */
+nav a[href^="#"]:hover {
+  text-decoration: underline;
+}
+
+/* ─── LAYOUT ──────────────────────────────────────────────────── */
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+  /* top padding clears fixed header */
+}
+
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.4rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.2rem 0 0.5rem;
+  color: #333;
+}
+
+p {
+  margin-bottom: 0.8rem;
+}
+
+code {
+  background: #eef;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* ─── STICKY SECTION HEADER demo ─────────────────────────────── */
+.sticky-heading {
+  position: sticky;
+  top: 54px;
+  /* clears the fixed header */
+  background: #fffbe6;
+  border-left: 4px solid #f5a623;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* STICKY demo handled inline below */
+
+/* ─── Z-INDEX DEMO ────────────────────────────────────────────── */
+.z-demo {
+  position: relative;
+  height: 140px;
+  margin: 1rem 0;
+}
+
+.z-box {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.z-red {
+  background: #e53e3e;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+}
+
+.z-blue {
+  background: #3182ce;
+  top: 30px;
+  left: 60px;
+  z-index: 1;
+}
+
+.z-green {
+  background: #38a169;
+  top: 10px;
+  left: 110px;
+  z-index: 2;
+}
+
+/* ─── ATTRIBUTE SELECTOR DEMOS ───────────────────────────────── */
+.attr-list {
+  list-style: none;
+  padding: 0;
+}
+
+.attr-list li {
+  margin: 0.4rem 0;
+}
+
+.attr-list a {
+  text-decoration: none;
+  color: #3182ce;
+}
+
+/* [href$=".pdf"] – PDF links */
+.attr-list a[href$=".pdf"] {
+  color: #c53030;
+  font-weight: 600;
+}
+
+.attr-list a[href$=".pdf"]::after {
+  content: " 📄 PDF";
+  font-size: 0.8em;
+}
+
+/* [href^="https://"] – secure external links */
+.attr-list a[href^="https://"] {
+  border-bottom: 2px dotted #38a169;
+}
+
+/* [href*="shop"] – shop links */
+.attr-list a[href*="shop"] {
+  font-weight: 700;
+  color: #d69e2e;
+}
+
+/* input[type] demos */
+.input-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+}
+
+input[type="text"] {
+  padding: 0.4rem 0.7rem;
+  border: 2px solid #90cdf4;
+  border-radius: 4px;
+}
+
+input[type="text"]:focus {
+  border-color: #3182ce;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.25);
+}
+
+input[type="email"] {
+  padding: 0.4rem 0.7rem;
+  border: 2px solid #9ae6b4;
+  border-radius: 4px;
+}
+
+input[type="email"]:focus {
+  border-color: #38a169;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.25);
+}
+
+/* ─── PSEUDO-CLASS DEMOS ──────────────────────────────────────── */
+
+/* :hover */
+.hover-btn {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  background: #3182ce;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+  margin: 0.3rem;
+}
+
+.hover-btn:hover {
+  background: #2b6cb0;
+}
+
+.hover-btn:active {
+  transform: translateY(2px);
+  background: #2c5282;
+}
+
+/* :nth-child zebra striping */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th,
+td {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background: #ebf4ff;
+}
+
+tr:nth-child(odd) {
+  background: #fff;
+}
+
+/* :first-child / :last-child */
+.child-demo {
+  list-style: none;
+  padding: 0;
+}
+
+.child-demo li {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ddd;
+  margin: 2px 0;
+}
+
+.child-demo li:first-child {
+  background: #fefcbf;
+  font-weight: 700;
+  border-color: #f6e05e;
+}
+
+.child-demo li:last-child {
+  background: #fed7d7;
+  font-weight: 700;
+  border-color: #fc8181;
+}
+
+/* :first-of-type vs :first-child */
+.type-demo {
+  border: 1px dashed #ccc;
+  padding: 1rem;
+  border-radius: 6px;
+  margin: 0.8rem 0;
+}
+
+.type-demo p:first-of-type {
+  background: #c6f6d5;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* ─── COMBINATOR DEMOS ────────────────────────────────────────── */
+
+/* Descendant  main p  → all paragraphs inside .demo-main */
+.demo-main p {
+  color: #555;
+}
+
+/* Child  .demo-main > p  → only direct-child p */
+.demo-main > p {
+  border-left: 3px solid #3182ce;
+  padding-left: 8px;
+}
+
+/* Adjacent sibling  h3 + p */
+.combinator-section h3 + p {
+  background: #ebf8ff;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* General sibling  h3 ~ p */
+.combinator-section h3 ~ p {
+  font-style: italic;
+  color: #444;
+}
+
+/* ─── CHAINED SELECTORS ───────────────────────────────────────── */
+.chained-demo p {
+  margin: 0.3rem 0;
+}
+
+.chained-demo p.highlight {
+  background: #fef3c7;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* input[type="checkbox"]:checked label sibling (pure CSS trick) */
+.checkbox-demo label {
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox-demo input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ─── LEGEND LABEL ────────────────────────────────────────────── */
+.label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-size: 0.85rem;
+}
